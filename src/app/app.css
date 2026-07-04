@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  min-height: 100dvh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+  max-width: min(1180px, calc(100vw - 2rem));
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--ink-strong);
+  text-decoration: none;
+}
+
+.brand span {
+  display: block;
+}
+
+.brand strong {
+  font-size: 1rem;
+}
+
+.brand small {
+  color: var(--ink-subtle);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: white;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 14px 30px rgb(15 118 110 / 0.28);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.78);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav-links a {
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  background: rgb(15 23 42 / 0.92);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.app-content {
+  width: min(1180px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0 3rem;
+  animation: fade-up 420ms ease;
+}
+
+.footer {
+  width: min(1180px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 0 0 2rem;
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    width: 100%;
+    border-radius: 1.5rem;
+  }
+
+  .nav-links a {
+    text-align: center;
+  }
+}

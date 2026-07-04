@@ -1,0 +1,24 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/posts">
+      <span class="brand-mark">PM</span>
+      <span>
+        <strong>Panel Editorial</strong>
+        <small>Publicaciones y seguimiento</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/posts" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/posts/new" routerLinkActive="is-active">Nueva publicacion</a>
+    </nav>
+  </header>
+
+  <main class="app-content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <p>Espacio de trabajo para gestionar publicaciones, revisar contenido y mantener seguimiento editorial.</p>
+  </footer>
+</div>

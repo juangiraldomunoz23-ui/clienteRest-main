@@ -1,0 +1,143 @@
+.post-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1); /* CAMBIO: Borde sutil y claro */
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(145deg, rgb(28 28 35 / 0.98), rgb(18 18 22 / 0.96)),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 220ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 220ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    border-color 220ms ease;
+
+  /* CSS Nesting para el pseudoelemento decorativo */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto -12% -45% auto;
+    width: 12rem;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgb(225 29 72 / 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Optimización de accesibilidad por teclado */
+  &:hover,
+  &:focus-within {
+    transform: translateY(-5px);
+    border-color: rgb(225 29 72 / 0.4); /* CAMBIO: Iluminación de borde más viva */
+    box-shadow: 
+      0 20px 25px -5px rgb(0 0 0 / 0.6), 
+      0 10px 10px -5px rgb(0 0 0 / 0.5);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: rgb(244 63 94); /* CAMBIO: Un rosa/carmesí encendido de alta visibilidad */
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+
+  /* CSS Nesting para los enlaces del título */
+  & a {
+    color: rgb(255 255 255); /* CAMBIO: Blanco puro para el título principal */
+    text-decoration: none;
+    outline: none;
+
+    &:hover,
+    &:focus {
+      color: rgb(251 113 133); /* CAMBIO: Tono pastel brillante al pasar el mouse */
+    }
+  }
+}
+
+.post-id {
+  align-self: flex-start;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08); 
+  color: rgb(226 232 240); /* CAMBIO: Gris claro brillante texturizado */
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05); /* CAMBIO: Fondo translúcido claro */
+  color: rgb(203 213 225); /* CAMBIO: Gris suave pero de alta lectura */
+  font-size: 0.84rem;
+  border: 1px solid rgb(255 255 255 / 0.05);
+}
+
+.body-copy {
+  margin: 0;
+  color: rgb(148 163 184); /* CAMBIO: Gris intermedio para bloques de texto largos (descansa la vista) */
+  line-height: 1.7;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+}
+
+.icon {
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Buenas prácticas de accesibilidad (Movimiento reducido) */
+@media (prefers-reduced-motion: reduce) {
+  .post-card {
+    transition: none;
+    
+    &:hover, 
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+/* Responsividad original */
+@media (max-width: 720px) {
+  .card-header {
+    flex-direction: column;
+  }
+
+  .post-id {
+    align-self: flex-start;
+  }
+}
